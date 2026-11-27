@@ -1,6 +1,6 @@
 {
   "name": "angular-srcs",
-  "version": "19.2.25",
+  "version": "19.2.26-backpatch-00001",
   "private": true,
   "description": "Angular - a web framework for modern web apps",
   "homepage": "https://github.com/angular/angular",
