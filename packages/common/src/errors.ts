@@ -22,6 +22,7 @@ export const enum RuntimeErrorCode {
   INVALID_PIPE_ARGUMENT = 2100,
 
   // I18n errors
+  SUSPICIOUS_DATE_FORMAT = 2300,
   INVALID_DIGIT_INFO = 2306,
 
   // NgForOf errors
