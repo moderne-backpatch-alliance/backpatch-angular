@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 19.2.26-backpatch-00001
+release: 19.2.26-backpatch-00002
 baseline: v19.2.25+backpatch.baseline
 fixes:
   - cve: CVE-2026-54265
@@ -12,12 +12,20 @@ fixes:
       - "@angular/core"
       - "@angular/compiler"
       - "@angular/language-service"
-    note: "New in this release; upstream's a68ec702a0 (20.3.25) ported: TwoWayProperty is added to resolve_sanitizers.ts's sanitizer switch next to HostProperty, which 19.2.x has where 20.3.x has DomProperty; the compliance expectation keeps 19.2.x's output for the existing lines. Members carrying it: @angular/core, @angular/compiler, @angular/language-service."
+    note: "Carried from 19.2.26-backpatch-00001; upstream's a68ec702a0 (20.3.25) ported: TwoWayProperty is added to resolve_sanitizers.ts's sanitizer switch next to HostProperty, which 19.2.x has where 20.3.x has DomProperty; the compliance expectation keeps 19.2.x's output for the existing lines. Members carrying it: @angular/core, @angular/compiler, @angular/language-service."
+  - cve: CVE-2026-54266
+    upstream_fix_url: https://github.com/angular/angular/commit/1a62130a6bb313e4441f005e480768a360c71be5
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-54266
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-angular/commit/2d4c504a43a7
+    basis: adapted
+    artifacts:
+      - "@angular/common"
+    note: "New in this release; upstream's 1a62130a6b (20.3.25) ported: HttpTransferCache keys use SHA-256 instead of the 32-bit hash; the hydration bundle golden is 19.2.x's flat list with two symbols inserted. Members carrying it: @angular/common."
 tests:
-  commit: 0de35506520c6ab545b76af6f7adf78a11bedfe7
+  commit: 2d4c504a43a7f7685fd5c727f21ce114575c0d1a
   command: yarn 1.22.22 install at the tag, then at the tested commit bazelisk test of the 13 targets the archive's TEST-*.xml name (compliance full and linked, two compliance goldens, ngtsc, core test and acceptance, the router and hydration bundle symbol tests, common, common/http, platform-server, router); each CVE's fail-before ran on its port commit, whose tree this commit carries apart from the version, with the fix's production files reverted
   runtime: Bazel 6.5.0 (bazelisk), Node.js v18.20.8, macOS 27.2 arm64
-  report: core-19.2.26-backpatch-00001-tests.zip
-  report_sha256: 22f15773dd8b72814f3a42128e1f20a65c443937f4b0f413058a62cc3673f5f2
+  report: core-19.2.26-backpatch-00002-tests.zip
+  report_sha256: bfb5b28357c67515bd5910c9eb840a57a187791c0e59799960358d766a21631c
   result: pass
-  note: "Upstream's spec targets at the tested commit: 12 of 13 pass (Bazel's cache may serve a target whose inputs did not change; suite-results in the unit say which). core/test/acceptance went red at the tip, in the spec named below, and passed in at least one of 3 reruns at the tip (Bazel: FLAKY); it is flaky at the baseline too: 3 of 8 baseline runs red, each in a different i18n or ICU spec. Red at the tip: hot module replacement.i18n#should replace components that use i18n with ICUs. fail-before.txt holds each CVE's specs failing with its production files reverted, except CVE-2026-101896, whose specs pass either way. Rebuilt members: @angular/core, @angular/compiler, @angular/language-service; the same build reproduces each of them byte for byte from the baseline. npmjs-comparison.txt lists every file that differs from npmjs 19.2.25; file-origins.yaml maps each packed file of the rebuilt members to the commit or its Bazel target. The other members ship as npmjs's 19.2.25 files, package.json moved. 4 reports (TEST-packages_core_test_test_shard_1_of_4.xml, TEST-packages_core_test_test_shard_2_of_4.xml, TEST-packages_core_test_test_shard_3_of_4.xml, TEST-packages_core_test_test_shard_4_of_4.xml) are Bazel's test.xml with the characters XML 1.0 forbids replaced, C0 controls by their U+24xx control picture and the rest by U+FFFD (the NUL in upstream's spec name \"valid jav\\0ascript:alert();\" becomes U+2400); nothing else differs from what the run wrote. The npm release skips its baseline file check for @angular/core (--skip-baseline-files): their content-hashed chunk names differ from npmjs 19.2.25's, and a person reviews the normalized diff instead."
+  note: "Upstream's spec targets at the tested commit: 13 of 13 pass (Bazel's cache may serve a target whose inputs did not change; suite-results in the unit say which). fail-before.txt holds each CVE's specs failing with its production files reverted, except CVE-2026-101896, whose specs pass either way. Rebuilt members: @angular/core, @angular/common, @angular/compiler, @angular/language-service; the same build reproduces each of them byte for byte from the baseline. npmjs-comparison.txt lists every file that differs from npmjs 19.2.25; file-origins.yaml maps each packed file of the rebuilt members to the commit or its Bazel target. The other members ship as npmjs's 19.2.25 files, package.json moved. 4 reports (TEST-packages_core_test_test_shard_1_of_4.xml, TEST-packages_core_test_test_shard_2_of_4.xml, TEST-packages_core_test_test_shard_3_of_4.xml, TEST-packages_core_test_test_shard_4_of_4.xml) are Bazel's test.xml with the characters XML 1.0 forbids replaced, C0 controls by their U+24xx control picture and the rest by U+FFFD (the NUL in upstream's spec name \"valid jav\\0ascript:alert();\" becomes U+2400); nothing else differs from what the run wrote. The npm release skips its baseline file check for @angular/core (--skip-baseline-files): their content-hashed chunk names differ from npmjs 19.2.25's, and a person reviews the normalized diff instead. The suite ran at 01fb3a2d1e34, whose tree is this commit's apart from .backpatch/patch-evidence.yaml (the evidence chain was restacked under it)."
