@@ -204,8 +204,8 @@ importers:
         specifier: ^7.0.0
         version: 7.0.0
       domino:
-        specifier: https://github.com/angular/domino.git#04f987dc08ff3736b427f50941adf1722458528f
-        version: github.com/angular/domino/04f987dc08ff3736b427f50941adf1722458528f
+        specifier: https://github.com/angular/domino.git#4d97473116d000e3fd4d6f75ec98cbd67576fa6f
+        version: github.com/angular/domino/4d97473116d000e3fd4d6f75ec98cbd67576fa6f
       hammerjs:
         specifier: ~2.0.8
         version: 2.0.8
@@ -19928,8 +19928,8 @@ packages:
       - encoding
     dev: true
 
-  github.com/angular/domino/04f987dc08ff3736b427f50941adf1722458528f:
-    resolution: {tarball: https://codeload.github.com/angular/domino/tar.gz/04f987dc08ff3736b427f50941adf1722458528f}
+  github.com/angular/domino/4d97473116d000e3fd4d6f75ec98cbd67576fa6f:
+    resolution: {tarball: https://codeload.github.com/angular/domino/tar.gz/4d97473116d000e3fd4d6f75ec98cbd67576fa6f}
     name: '@angular/domino'
     version: 2.1.6
     dev: false
