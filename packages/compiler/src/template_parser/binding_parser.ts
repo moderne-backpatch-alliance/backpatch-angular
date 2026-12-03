@@ -847,7 +847,7 @@ function isAnimationLabel(name: string): boolean {
 
 export function calcPossibleSecurityContexts(
   registry: ElementSchemaRegistry,
-  selector: string,
+  selector: string | null,
   propName: string,
   isAttribute: boolean,
 ): SecurityContext[] {
