@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 19.2.26-backpatch-00010
+release: 19.2.26-backpatch-00011
 baseline: v19.2.25+backpatch.baseline
 fixes:
   - cve: CVE-2026-54265
@@ -88,12 +88,28 @@ fixes:
     basis: adapted
     artifacts:
       - "@angular/platform-server"
-    note: "New in this release; upstream's 9339a7a2de (20.3.30) ported: URL resolution no longer strips Unicode whitespace that turns a path into a protocol-relative URL; the integration spec keeps 19.2.x's error message. Members carrying it: @angular/platform-server."
+    note: "Carried from 19.2.26-backpatch-00010; upstream's 9339a7a2de (20.3.30) ported: URL resolution no longer strips Unicode whitespace that turns a path into a protocol-relative URL; the integration spec keeps 19.2.x's error message. Members carrying it: @angular/platform-server."
+  - cve: CVE-2026-88058
+    upstream_fix_url: https://github.com/angular/angular/commit/89b20568dfaee1ec8e0b3bcf1872acdddd2f4fef
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-88058
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-angular/commit/2bb5e90287b8
+    basis: adapted
+    artifacts:
+      - "@angular/platform-server"
+    note: "New in this release; upstream's 89b20568df (20.3.30) ported: the domino pin moves to angular/domino 04f987dc08ff, which escapes processing instruction nodes and template content in fallback raw-content elements (this CVE and CVE-2026-88060, one domino commit); the range also brings domino 9a3e15cc63ef, fc7e40ad7086 and e0779df0c5cf. Members carrying it: @angular/platform-server."
+  - cve: CVE-2026-88060
+    upstream_fix_url: https://github.com/angular/angular/commit/89b20568dfaee1ec8e0b3bcf1872acdddd2f4fef
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-88060
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-angular/commit/2bb5e90287b8
+    basis: adapted
+    artifacts:
+      - "@angular/platform-server"
+    note: "New in this release; upstream's 89b20568df (20.3.30) ported: the domino pin moves to angular/domino 04f987dc08ff, which escapes template content across DocumentFragment boundaries in fallback raw-content elements; the same commit as CVE-2026-88058. Members carrying it: @angular/platform-server."
 tests:
-  commit: 91d523d2475d529292f5e06f213b760cc1117142
+  commit: 2bb5e90287b85fd27cac595395955c8d5b7905cb
   command: yarn 1.22.22 install at the tag, then at the tested commit bazelisk test of the 13 targets the archive's TEST-*.xml name (compliance full and linked, two compliance goldens, ngtsc, core test and acceptance, the router and hydration bundle symbol tests, common, common/http, platform-server, router); each CVE's fail-before ran on its port commit, whose tree this commit carries apart from the version, with the fix's production files reverted
   runtime: Bazel 6.5.0 (bazelisk), Node.js v18.20.8, macOS 27.2 arm64
-  report: core-19.2.26-backpatch-00010-tests.zip
-  report_sha256: f7eaa9660b0c067d48c0d6780387bcde11bf3ede89472464a7801c9f1279ebe6
+  report: core-19.2.26-backpatch-00011-tests.zip
+  report_sha256: 9b05efe59acdc52a939365c3288e6814a0ea52a397f416d24af1c9afb02811c1
   result: pass
-  note: "Upstream's spec targets at the tested commit: 13 of 13 pass (Bazel's cache may serve a target whose inputs did not change; suite-results in the unit say which). fail-before.txt holds each CVE's specs failing with its production files reverted, except CVE-2026-101896, whose specs pass either way. Rebuilt members: @angular/core, @angular/common, @angular/compiler, @angular/platform-server, @angular/language-service; the same build reproduces each of them byte for byte from the baseline. npmjs-comparison.txt lists every file that differs from npmjs 19.2.25; file-origins.yaml maps each packed file of the rebuilt members to the commit or its Bazel target. The other members ship as npmjs's 19.2.25 files, package.json moved. 4 reports (TEST-packages_core_test_test_shard_1_of_4.xml, TEST-packages_core_test_test_shard_2_of_4.xml, TEST-packages_core_test_test_shard_3_of_4.xml, TEST-packages_core_test_test_shard_4_of_4.xml) are Bazel's test.xml with the characters XML 1.0 forbids replaced, C0 controls by their U+24xx control picture and the rest by U+FFFD (the NUL in upstream's spec name \"valid jav\\0ascript:alert();\" becomes U+2400); nothing else differs from what the run wrote. The npm release skips its baseline file check for @angular/common, @angular/core, @angular/platform-server (--skip-baseline-files): their content-hashed chunk names differ from npmjs 19.2.25's, and a person reviews the normalized diff instead. The suite ran at 8ce02f09bdcd, whose tree is this commit's apart from .backpatch/patch-evidence.yaml (the evidence chain was restacked under it)."
+  note: "Upstream's spec targets at the tested commit: 12 of 13 pass (Bazel's cache may serve a target whose inputs did not change; suite-results in the unit say which). core/test/acceptance went red at the tip, in the spec named below, and passed in at least one of 6 reruns at the tip (Bazel: FLAKY); it is flaky at the baseline too: 3 of 8 baseline runs red, each in a different i18n or ICU spec. Red at the tip: focused specs.di#should support dependencies in Pipes used inside ICUs. fail-before.txt holds each CVE's specs failing with its production files reverted, except CVE-2026-101896, whose specs pass either way. Rebuilt members: @angular/core, @angular/common, @angular/compiler, @angular/platform-server, @angular/language-service; the same build reproduces each of them byte for byte from the baseline. npmjs-comparison.txt lists every file that differs from npmjs 19.2.25; file-origins.yaml maps each packed file of the rebuilt members to the commit or its Bazel target. The other members ship as npmjs's 19.2.25 files, package.json moved. 4 reports (TEST-packages_core_test_test_shard_1_of_4.xml, TEST-packages_core_test_test_shard_2_of_4.xml, TEST-packages_core_test_test_shard_3_of_4.xml, TEST-packages_core_test_test_shard_4_of_4.xml) are Bazel's test.xml with the characters XML 1.0 forbids replaced, C0 controls by their U+24xx control picture and the rest by U+FFFD (the NUL in upstream's spec name \"valid jav\\0ascript:alert();\" becomes U+2400); nothing else differs from what the run wrote. The npm release skips its baseline file check for @angular/common, @angular/core, @angular/platform-server (--skip-baseline-files): their content-hashed chunk names differ from npmjs 19.2.25's, and a person reviews the normalized diff instead. The suite ran at 800ac3fecd95, whose tree is this commit's apart from .backpatch/patch-evidence.yaml (the evidence chain was restacked under it)."
