@@ -20,6 +20,7 @@ ts_project(
         "//packages/common:common_rjs",
         "//packages/common/http:http_rjs",
         "//packages/common/http/testing:testing_rjs",
+        "//packages/common/testing:testing_rjs",
     ],
 )
 
