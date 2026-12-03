@@ -50,7 +50,13 @@ export function parseUrl(
     resolved = new URL(urlStr);
   } catch {}
 
+  const {allowProtocolRelative = false} = options;
+
   if (resolved) {
+    if (isDisallowedProtocolRelative(resolved, allowProtocolRelative)) {
+      throwProtocolRelativeUrlError(urlStr);
+    }
+
     if (originUrl && !isSafeOriginChange(resolved, originUrl, urlStr)) {
       throwSuspiciousUrlError(urlStr);
     }
@@ -71,13 +77,11 @@ export function parseUrl(
     return null;
   }
 
-  const {allowProtocolRelative = false} = options;
-
   // Check if we have a legitimate protocol-relative URL (starts with '//' and not a duplicate/backslash bypass)
   // and we are configured to allow and preserve standard cross-origin protocol-relative requests.
   if (urlStr.startsWith('//')) {
     if (!allowProtocolRelative) {
-      throw new Error(`Protocol relative URLs are not allowed in this context. URL: ${urlStr}`);
+      throwProtocolRelativeUrlError(urlStr);
     }
 
     return new URL(urlStr, origin);
@@ -85,11 +89,33 @@ export function parseUrl(
 
   resolved = new URL(urlStr, origin);
 
+  if (isDisallowedProtocolRelative(resolved, allowProtocolRelative)) {
+    throwProtocolRelativeUrlError(urlStr);
+  }
+
   if (!isSafeOriginChange(resolved, originUrl, urlStr)) {
     throwSuspiciousUrlError(urlStr);
   }
 
   return resolved;
+}
+
+/**
+ * Checks if the resolved URL has a disallowed protocol-relative path.
+ *
+ * @param resolved The resolved URL.
+ * @param allowProtocolRelative Whether protocol-relative URLs are allowed.
+ * @returns True if the URL has a disallowed protocol-relative path, false otherwise.
+ */
+function isDisallowedProtocolRelative(resolved: URL, allowProtocolRelative: boolean): boolean {
+  return !allowProtocolRelative && resolved.pathname.startsWith('//');
+}
+
+/**
+ * Throws a protocol-relative URL error indicating that protocol-relative URLs are not allowed.
+ */
+function throwProtocolRelativeUrlError(urlStr: string): never {
+  throw new Error(`Protocol relative URLs are not allowed in this context. URL: ${urlStr}`);
 }
 
 /**
