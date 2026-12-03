@@ -685,6 +685,7 @@
   "setRouterState",
   "setSelectedIndex",
   "setShadowStylingInputFlags",
+  "setUrlDerivedKey",
   "setupHostDirectiveInputsOrOutputs",
   "setupInitialInputs",
   "setupSelectorMatchedInputsOrOutputs",
