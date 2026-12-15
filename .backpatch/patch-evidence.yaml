@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 19.2.26-backpatch-00017
+release: 19.2.26-backpatch-00018
 baseline: v19.2.25+backpatch.baseline
 fixes:
   - cve: CVE-2026-54265
@@ -152,12 +152,28 @@ fixes:
     basis: adapted
     artifacts:
       - "@angular/service-worker"
-    note: "New in this release; upstream's d65a5f457b (20.3.25) ported as-is: a service worker asset request that is redirected to another origin no longer carries the Authorization, Proxy-Authorization and Cookie headers; redirects within the origin keep them. Members carrying it: @angular/service-worker."
+    note: "Carried from 19.2.26-backpatch-00017; upstream's d65a5f457b (20.3.25) ported as-is: a service worker asset request that is redirected to another origin no longer carries the Authorization, Proxy-Authorization and Cookie headers; redirects within the origin keep them. Members carrying it: @angular/service-worker."
+  - cve: GHSA-ffj9-42qx-f38h
+    upstream_fix_url: https://github.com/angular/angular/commit/59ee277941a6a396f11207afc4063479f01175e8
+    advisory_url: https://github.com/advisories/GHSA-ffj9-42qx-f38h
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-angular/compare/04a5d8f4462b~1...58135522414f
+    basis: adapted
+    artifacts:
+      - "@angular/upgrade"
+    note: "New in this release; upstream's 59ee277941 (20.3.35) and its repair 1611338364 (20.3.36) ported: downgradeComponent() compiles only the contents its element has in the template; text or elements another AngularJS directive writes into the element are projected without being compiled. 19.2.x has no Object.hasOwn in its compile library, so two checks use Object.prototype.hasOwnProperty.call. Members carrying it: @angular/upgrade. You are affected only if your application mixes Angular and AngularJS and uses `downgradeComponent()`. AngularJS no longer compiles content that another directive, such as `ng-bind-html`, `ng-controller` or one of your own, writes into the element of a downgraded component. If the element has no content of its own in the template, the written content is still shown, but `{{ }}` expressions and directives in it stay plain text. If the template does have content there, that content is used and the written content is dropped. To keep dynamic content working, write it into an element inside the component's element, or pass it as an input."
+  - cve: GHSA-xv7p-c2jx-4fj7
+    upstream_fix_url: https://github.com/angular/angular/commit/161133836494c2afee814eada0763f401f2127cf
+    advisory_url: https://github.com/advisories/GHSA-xv7p-c2jx-4fj7
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-angular/compare/04a5d8f4462b~1...58135522414f
+    basis: adapted
+    artifacts:
+      - "@angular/upgrade"
+    note: "New in this release; the repair of GHSA-ffj9-42qx-f38h's first fix, shipped with it: upstream's 1611338364 (20.3.36) takes the copy of the template contents when the element is compiled, before another directive's controller or an ancestor's hook can write into it. Members carrying it: @angular/upgrade. You are affected only if your application mixes Angular and AngularJS and uses `downgradeComponent()`. AngularJS no longer compiles content that another directive, such as `ng-bind-html`, `ng-controller` or one of your own, writes into the element of a downgraded component. If the element has no content of its own in the template, the written content is still shown, but `{{ }}` expressions and directives in it stay plain text. If the template does have content there, that content is used and the written content is dropped. To keep dynamic content working, write it into an element inside the component's element, or pass it as an input."
 tests:
-  commit: 8302b06fb60f1b99c9b8e0bb429c4a2fcdedf89f
-  command: yarn 1.22.22 install at the tag, then at the tested commit bazelisk test of the 14 targets the archive's TEST-*.xml name (compliance full and linked, two compliance goldens, ngtsc, core test and acceptance, the router and hydration bundle symbol tests, common, common/http, platform-server, router, service-worker worker); each CVE's fail-before ran on its port commit, whose tree this commit carries apart from the version, with the fix's production files reverted
+  commit: 58135522414fbc38e59a7e59c1fb0335415d786b
+  command: yarn 1.22.22 install at the tag, then at the tested commit bazelisk test of the 14 targets the archive's TEST-*.xml name (compliance full and linked, two compliance goldens, ngtsc, core test and acceptance, the router and hydration bundle symbol tests, common, common/http, platform-server, router, service-worker worker); each CVE's fail-before ran on its port commit, whose tree this commit carries apart from the version, with the fix's production files reverted; the spec bundles of //packages/upgrade/static/test:test and //packages/upgrade/src/common/test:test, built by bazelisk and run with karma on headless Chrome 134
   runtime: Bazel 6.5.0 (bazelisk), Node.js v18.20.8, macOS 27.2 arm64
-  report: core-19.2.26-backpatch-00017-tests.zip
-  report_sha256: 487a4b3c687c1bd7ac241c2a7dc0125af9867d539b6dc48bc4674ff1c038ec9b
+  report: core-19.2.26-backpatch-00018-tests.zip
+  report_sha256: b01249796d46e3e331a42cbe756c77abffa1eff45f8f51102f49765920ad33ff
   result: pass
-  note: "Upstream's spec targets at the tested commit: 14 of 14 pass (Bazel's cache may serve a target whose inputs did not change; suite-results in the unit say which). fail-before.txt holds each CVE's specs failing with its production files reverted, except CVE-2026-101896, whose specs pass either way. Rebuilt members: @angular/core, @angular/common, @angular/compiler, @angular/platform-server, @angular/router, @angular/language-service, @angular/service-worker; the same build reproduces each of them byte for byte from the baseline. npmjs-comparison.txt lists every file that differs from npmjs 19.2.25; file-origins.yaml maps each packed file of the rebuilt members to the commit or its Bazel target. The other members ship as npmjs's 19.2.25 files, package.json moved. 4 reports (TEST-packages_core_test_test_shard_1_of_4.xml, TEST-packages_core_test_test_shard_2_of_4.xml, TEST-packages_core_test_test_shard_3_of_4.xml, TEST-packages_core_test_test_shard_4_of_4.xml) are Bazel's test.xml with the characters XML 1.0 forbids replaced, C0 controls by their U+24xx control picture and the rest by U+FFFD (the NUL in upstream's spec name \"valid jav\\0ascript:alert();\" becomes U+2400); nothing else differs from what the run wrote. The npm release skips its baseline file check for @angular/common, @angular/core, @angular/platform-server, @angular/router (--skip-baseline-files): their content-hashed chunk names differ from npmjs 19.2.25's, and a person reviews the normalized diff instead."
+  note: "Upstream's spec targets at the tested commit: 14 of 14 pass (Bazel's cache may serve a target whose inputs did not change; suite-results in the unit say which). fail-before.txt holds each CVE's specs failing with its production files reverted, except CVE-2026-101896, whose specs pass either way. Rebuilt members: @angular/core, @angular/common, @angular/compiler, @angular/platform-server, @angular/upgrade, @angular/router, @angular/language-service, @angular/service-worker; the same build reproduces each of them byte for byte from the baseline. npmjs-comparison.txt lists every file that differs from npmjs 19.2.25; file-origins.yaml maps each packed file of the rebuilt members to the commit or its Bazel target. The other members ship as npmjs's 19.2.25 files, package.json moved. 4 reports (TEST-packages_core_test_test_shard_1_of_4.xml, TEST-packages_core_test_test_shard_2_of_4.xml, TEST-packages_core_test_test_shard_3_of_4.xml, TEST-packages_core_test_test_shard_4_of_4.xml) are Bazel's test.xml with the characters XML 1.0 forbids replaced, C0 controls by their U+24xx control picture and the rest by U+FFFD (the NUL in upstream's spec name \"valid jav\\0ascript:alert();\" becomes U+2400); nothing else differs from what the run wrote. The npm release skips its baseline file check for @angular/common, @angular/core, @angular/platform-server, @angular/router, @angular/upgrade (--skip-baseline-files): their content-hashed chunk names differ from npmjs 19.2.25's, and a person reviews the normalized diff instead. @angular/upgrade's specs at the tested commit, against AngularJS 1.5 to 1.8: 686 tests, 674 passed, 0 failed, 12 skipped (static), 38 tests, 38 passed, 0 failed, 0 skipped (src/common)."
